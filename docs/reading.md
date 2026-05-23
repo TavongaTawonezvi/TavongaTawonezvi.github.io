@@ -1,6 +1,6 @@
 # Reading
 
-Welcome to my digital bookshelf! This is where I keep track of the books I'm currently reading.
+Welcome to my digital bookshelf! This is where I keep track of the books I've read and ones I'm currently reading.
 
 ## 2026
 
