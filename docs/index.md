@@ -6,7 +6,7 @@ const latestPosts = posts.slice(0, 3)
 
 ## Welcome to my website \:)
 
-On this site you can find a number of things: [blog posts](/blog), [about](/about), [projects](/projects), and more.
+On this site you can find a number of things: [blog posts](./blog), [about](./about), [projects](./projects), and more.
 
 <div v-if="latestPosts.length > 0">
   <h2 id="latest-posts">latest posts</h2>
