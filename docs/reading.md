@@ -1,16 +1,20 @@
 # Reading
 
-Welcome to my digital bookshelf! This is where I keep track of the books I read. Feel free to click on a book to see if I have reviewed it!
+Welcome to my digital bookshelf! This is where I keep track of the books I'm currently reading.
 
 ## 2026
 
 | | | | |
 |---|---|---|---|
-| **[Dune](/reading/dune)** | Frank Herbert | *03/15/2026* | ★★★★★ |
-| **[Atomic Habits](/reading/atomic-habits)** | James Clear | *02/10/2026* | ★★★★ |
+| **1984** | George Orwell | | |
+| **Life 3.0** | Max Tegmark | | |
+| **Rabbit, Run** | John Updike | | |
+| **Clean Code (Second Edition)** | Robert C. Martin | | |
+| **Man's Search for Meaning** | Viktor Frankl | | |
+| **Polyglot** | Kató Lomb | | |
 
 ## 2025
 
 | | | | |
 |---|---|---|---|
-| **[The Pragmatic Programmer](/reading/the-pragmatic-programmer)** | Andrew Hunt & David Thomas | *12/01/2025* | ★★★★★ |
+| **Make Something Wonderful** | Steve Jobs | | ★★★★ |

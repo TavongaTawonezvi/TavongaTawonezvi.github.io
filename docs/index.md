@@ -1,8 +1,19 @@
+<script setup>
+import { data as posts } from './posts.data.mjs'
+
+const latestPosts = posts.slice(0, 3)
+</script>
+
 ## Welcome to my website \:)
 
 On this site you can find a number of things: [blog posts](/blog), [about](/about), [projects](/projects), and more.
 
-## latest posts
+<div v-if="latestPosts.length > 0">
+  <h2 id="latest-posts">latest posts</h2>
+  <ul>
+    <li v-for="post in latestPosts" :key="post.url">
+      {{ post.formattedDate }} - <a :href="post.url">{{ post.title }}</a>
+    </li>
+  </ul>
+</div>
 
-- Dec 16, 2025 - [Setting up a minimalist VitePress site](/blog/minimalist-vitepress)
-- Nov 24, 2024 - [Why I love Vue.js](/blog/why-vue)
