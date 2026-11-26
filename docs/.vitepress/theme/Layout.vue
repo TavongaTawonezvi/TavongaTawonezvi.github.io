@@ -1,6 +1,9 @@
 <script setup>
+import { computed } from 'vue'
 import { useData } from 'vitepress'
-const { site, isDark } = useData()
+import Sidenotes from './Sidenotes.vue'
+const { site, page, isDark } = useData()
+const isPost = computed(() => page.value.relativePath.startsWith('blog/'))
 </script>
 
 <template>
@@ -26,7 +29,13 @@ const { site, isDark } = useData()
         <a class="dont-click" href="https://github.com/TavongaTawonezvi" target="_blank" rel="noopener">don't click</a>
       </div>
     </aside>
-    <main class="content">
+    <main v-if="isPost" class="content post">
+      <div class="post-body">
+        <Content />
+        <Sidenotes />
+      </div>
+    </main>
+    <main v-else class="content">
       <Content />
     </main>
   </div>
@@ -194,6 +203,133 @@ html.dark .dont-click { color: #666; }
 html.dark .dont-click:hover { color: #fff; }
 html.dark .content h1, html.dark .content h2, html.dark .content h3 { color: #fff; }
 html.dark .content a { color: #fff; }
+
+/* Footnotes: reference numbers in the text */
+.content .footnote-ref {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.content .footnote-ref a {
+  text-decoration: none;
+  color: #555;
+  padding: 0 0.1em;
+  border-radius: 2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.content .footnote-ref.is-active a {
+  background: #e6e6e6;
+  color: #000;
+  box-shadow: 0 0 0 1px #bbb;
+}
+
+/* Footnotes: list at the bottom of the post (used on narrow screens) */
+.content .footnotes-sep {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 3rem 0 1.5rem;
+}
+
+.content .footnotes {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.content .footnotes-list {
+  padding-left: 1.25rem;
+}
+
+.content .footnote-item {
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.content .footnote-item p {
+  margin: 0;
+}
+
+.content .footnote-item:target {
+  background: #f2f2f2;
+  border-radius: 2px;
+}
+
+.content .footnote-backref {
+  text-decoration: none !important;
+  margin-left: 0.25rem;
+}
+
+/* Blog posts: a centred reading column */
+.content.post {
+  max-width: none;
+  display: flex;
+  justify-content: center;
+}
+
+.post-body {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+}
+
+/* Footnotes: margin notes (wide screens only) */
+.sidenotes {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .content.post {
+    padding-right: 280px; /* room for the margin notes */
+  }
+
+  .content.post .footnotes-sep,
+  .content.post .footnotes {
+    display: none;
+  }
+
+  .sidenotes {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 2.5rem);
+    width: 240px;
+  }
+
+  .sidenote {
+    position: absolute;
+    left: 0;
+    right: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #666;
+    padding-left: 0.75rem;
+    border-left: 2px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sidenote.is-active {
+    border-left-color: #999;
+    color: #222;
+  }
+
+  .sidenote-num {
+    font-weight: 600;
+    margin-right: 0.3rem;
+    float: left;
+  }
+
+  .sidenote-body p {
+    margin: 0 0 0.5rem;
+  }
+}
+
+html.dark .content .footnote-ref a { color: #aaa; }
+html.dark .content .footnote-ref.is-active a { background: #3a3a3a; color: #fff; box-shadow: 0 0 0 1px #666; }
+html.dark .content .footnotes-sep { border-top-color: #444; }
+html.dark .content .footnotes { color: #aaa; }
+html.dark .content .footnote-item:target { background: #333; }
+html.dark .sidenote { color: #999; }
+html.dark .sidenote.is-active { border-left-color: #888; color: #ededed; }
 
 /* Mobile Responsiveness */
 @media (max-width: 600px) {

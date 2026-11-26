@@ -1,5 +1,9 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+
+
 .env
 .github/copilot-instructions.md
+
+docs/blog/footnote-test.md
