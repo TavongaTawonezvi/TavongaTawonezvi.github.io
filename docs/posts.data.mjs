@@ -3,6 +3,7 @@ import { createContentLoader } from 'vitepress'
 export default createContentLoader('blog/*.md', {
   transform(raw) {
     return raw
+      .filter(({ frontmatter }) => !frontmatter.draft) // hide posts marked draft: true
       .map(({ url, frontmatter }) => ({
         title: frontmatter.title,
         url,
