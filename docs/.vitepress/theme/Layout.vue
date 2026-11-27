@@ -2,11 +2,20 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 import Sidenotes from './Sidenotes.vue'
-const { site, page, isDark } = useData()
+const { site, page, frontmatter, isDark } = useData()
 const isPost = computed(() => page.value.relativePath.startsWith('blog/'))
 </script>
 
 <template>
+  <!-- Full-screen board, no sidebar (pages with "layout: pinboard") -->
+  <main
+    v-if="frontmatter.layout === 'pinboard'"
+    class="pinboard"
+    :style="frontmatter.boardHeight ? { '--board-height': `${frontmatter.boardHeight}px` } : null"
+  >
+    <Content />
+  </main>
+  <template v-else>
   <div class="theme-toggle-container">
     <button class="theme-toggle" @click="isDark = !isDark">
       {{ isDark ? 'light' : 'dark' }}
@@ -39,6 +48,7 @@ const isPost = computed(() => page.value.relativePath.startsWith('blog/'))
       <Content />
     </main>
   </div>
+  </template>
 </template>
 
 <style>
@@ -330,6 +340,64 @@ html.dark .content .footnotes { color: #aaa; }
 html.dark .content .footnote-item:target { background: #333; }
 html.dark .sidenote { color: #999; }
 html.dark .sidenote.is-active { border-left-color: #888; color: #ededed; }
+
+/* Pinboard: speckled board with items pinned at fixed positions */
+.pinboard {
+  position: relative;
+  min-height: max(100vh, var(--board-height, 0px));
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  color: #111;
+  background-color: #575757;
+  /* Generated noise texture, tiled */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-x: hidden;
+}
+
+.pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: rotate(var(--rotate));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 2rem);
+}
+
+.pin img,
+.pin iframe {
+  display: block;
+  max-width: 100%;
+}
+
+.pin-note {
+  background: #fff;
+  padding: 1rem;
+  text-align: center;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.pin-note p {
+  margin: 0;
+}
+
+.pin a {
+  color: inherit;
+}
+
+/* Phones: stack the pins instead of overlapping them */
+@media (max-width: 700px) {
+  .pinboard > div > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 1rem;
+  }
+
+  .pin {
+    position: static;
+  }
+}
 
 /* Mobile Responsiveness */
 @media (max-width: 600px) {
